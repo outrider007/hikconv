@@ -1,0 +1,8 @@
+.env
+vzorky/
+dist/
+*_h265*.mp4
+*.part.mp4
+vystup/
+poznamky/
+CLAUDE.local.md

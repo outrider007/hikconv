@@ -1,0 +1,55 @@
+{
+  "manifest_version": "0.3",
+  "name": "hikconv",
+  "display_name": "hikconv – camera recordings to MP4",
+  "version": "0.2.0",
+  "description": "Converts encrypted recordings from Hikvision cameras to ordinary MP4, right on this computer.",
+  "long_description": "Finds Hikvision NVR recordings in the folders you allow, decrypts them and saves them as MP4. Never changes or deletes the originals. Needs ffmpeg installed (ffmpeg.exe and ffprobe.exe in PATH). Independent project, not affiliated with Hikvision.\n\nČesky: Převádí šifrované nahrávky z kamer Hikvision na běžné MP4. Originály nemění ani nemaže. Vyžaduje nainstalovaný ffmpeg.",
+  "author": { "name": "outrider007" },
+  "license": "MIT",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/hikconv.exe",
+    "mcp_config": {
+      "command": "${__dirname}/server/hikconv.exe",
+      "args": ["mcp", "${user_config.allowed_folders}"],
+      "env": {
+        "SIFROVACI_KLIC": "${user_config.encryption_key}",
+        "HIKCONV_ALL_FOLDERS": "${user_config.all_folders}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "list_recordings", "description": "Finds recordings in the allowed folders" },
+    { "name": "start_conversion", "description": "Converts in the background" },
+    { "name": "job_status", "description": "Shows the progress and results" },
+    { "name": "cancel_job", "description": "Cancels a running or waiting conversion" }
+  ],
+  "user_config": {
+    "allowed_folders": {
+      "type": "directory",
+      "title": "Allowed folders / Povolené složky",
+      "description": "The program may read recordings and save outputs only in these folders. / Jen v těchto složkách smí program číst a ukládat.",
+      "multiple": true,
+      "required": false
+    },
+    "all_folders": {
+      "type": "boolean",
+      "title": "All folders / Všechny složky",
+      "description": "Claude may use every folder on the drives of this computer, not only the ones above. Network folders must still be added above. / Claude smí do všech složek na discích počítače, nejen do těch nahoře. Síťové složky je dál potřeba přidat nahoře.",
+      "required": false,
+      "default": false
+    },
+    "encryption_key": {
+      "type": "string",
+      "title": "Encryption key / Šifrovací klíč",
+      "description": "The stream key set in the camera or NVR. Leave it empty for recordings without encryption. / Klíč ke streamu z kamery nebo NVR, u nešifrovaných nahrávek nech prázdné.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32"]
+  }
+}
