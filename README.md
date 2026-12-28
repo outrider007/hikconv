@@ -1,4 +1,5 @@
 # hikconv
+[![M8ven Score](https://m8ven.ai/badge/mcp/outrider007-hikconv-7xnqvn?v=e2b25d67715c73327cdfd4017d3ef060)](https://m8ven.ai/mcp/outrider007-hikconv-7xnqvn?s=readme)
 
 **English** · [Česky](README.cs.md)
 
